@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>आमाको मुख हेर्ने दिन 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #ff6a88, #ff99ac);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Glowing Names */
+.names {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 20px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 25px red, 0 0 40px pink; }
+}
+
+h1 {
+    font-size: 2.8rem;
+    text-shadow: 0 0 20px red;
+}
+
+.img-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.img-container img {
+    width: 220px;
+    height: 280px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px white;
+}
+
+/* Message */
+.message {
+    font-size: 1.4rem;
+    margin: 30px;
+    min-height: 250px;
+    text-shadow: 0 0 10px white;
+    line-height: 1.8;
+}
+
+/* Button */
+button {
+    background: red;
+    padding: 12px 25px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+}
+
+/* Floating */
+.heart, .flower {
+    position: fixed;
+    font-size: 20px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Fireworks */
+.firework {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    to {
+        transform: translate(var(--x), var(--y));
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 आमाको मुख हेर्ने दिन 🌸</h1>
+
+<div class="names">💖 Mitmummy ❤️ Mummy 💖</div>
+
+<p>वि.सं. २०८३ बैशाख ४ | April 17</p>
+
+<div class="img-container">
+    <img src="mom.jpeg">
+    <img src="mitmummy.jpeg">
+</div>
+
+<div class="message" id="typing"></div>
+
+<button onclick="surprise()">💝 Surprise खोल्नुहोस्</button>
+
+<p id="extra"></p>
+
+<audio id="music" loop>
+    <source src="Maa Taare Zameen Par 128 Kbps.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Music */
+document.body.addEventListener('click', () => {
+    document.getElementById("music").play();
+});
+
+/* SUPER EMOTIONAL MESSAGE */
+const text = `❤️ मेरी प्रिय Mitmummy र Mummy ❤️
+
+तपाईंहरू मेरो जीवनको सबैभन्दा ठूलो उपहार हुनुहुन्छ...
+
+जब म कमजोर हुन्छु,
+तपाईंहरूले मलाई बल दिनुहुन्छ।
+
+जब म हार्छु,
+तपाईंहरूले मलाई फेरि उठ्न सिकाउनुहुन्छ।
+
+म सायद सधैं भन्न सक्दिन,
+तर मेरो हरेक सासमा तपाईंहरूको माया बसिरहेको छ...
+
+तपाईंहरूको त्यो निस्वार्थ माया,
+त्यो अनगिन्ती त्याग,
+त्यो रातभरि जागेर गरेको हेरचाह...
+
+म कहिल्यै तिर्न सक्दिन।
+
+यदि फेरि जन्म पाउँछु भने,
+म फेरि तपाईंहरूकै सन्तान बन्न चाहन्छु...
+
+किनकि,
+यस संसारमा तपाईंहरू जस्तो आमा
+कहिल्यै भेटिदैन...
+
+💖 म तपाईंहरूलाई शब्द भन्दा धेरै माया गर्छु 💖`;
+
+let i = 0;
+function typing() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 45);
+    }
+}
+typing();
+
+/* Hearts + Flowers */
+function create(type) {
+    const el = document.createElement("div");
+    el.classList.add(type);
+    el.innerHTML = type === "heart" ? "💖" : "🌸";
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 5000);
+}
+
+setInterval(() => create("heart"), 300);
+setInterval(() => create("flower"), 500);
+
+/* Fireworks */
+function firework(x, y) {
+    for (let i = 0; i < 25; i++) {
+        const f = document.createElement("div");
+        f.classList.add("firework");
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+
+        const angle = Math.random() * 2 * Math.PI;
+        const distance = Math.random() * 120;
+
+        f.style.setProperty("--x", Math.cos(angle) * distance + "px");
+        f.style.setProperty("--y", Math.sin(angle) * distance + "px");
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+}
+
+document.addEventListener("click", (e) => {
+    firework(e.clientX, e.clientY);
+});
+
+/* Surprise */
+function surprise() {
+    document.getElementById("extra").innerHTML =
+    "💐 तपाईंहरू मेरो गर्व हुनुहुन्छ 💐<br>🙏 धन्यवाद मलाई यति माया दिनुभएकोमा 🙏<br>💖 सधैं तपाईंहरूको साथमा रहनेछु 💖";
+}
+
+</script>
+
+</body>
+</html>
